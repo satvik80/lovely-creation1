@@ -1,11 +1,21 @@
-@tailwind base;@tailwind components;@tailwind utilities;
-body{@apply bg-cream text-ink font-sans}
-h1,h2,h3{@apply font-serif}
-.btn{@apply inline-block px-6 py-3 text-sm font-medium tracking-wide transition active:scale-95 disabled:opacity-50}
-.btn-wine{@apply btn bg-wine text-white hover:bg-ink}
-.btn-line{@apply btn border border-wine text-wine hover:bg-wine hover:text-white}
-.input{@apply w-full border border-gold/40 bg-white px-3 py-2.5 text-sm focus:outline-none focus:border-wine}
-@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
-.pop{animation:pop .6s ease-out both}
-@keyframes spin{to{transform:rotate(360deg)}}
-.spinner{@apply h-8 w-8 rounded-full border-2 border-blush border-t-wine;animation:spin .8s linear infinite}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-cream text-ink font-sans; }
+  h1, h2, h3 { @apply font-serif; }
+}
+
+@layer components {
+  .btn { @apply inline-block px-6 py-3 text-sm font-medium tracking-wide transition active:scale-95 disabled:opacity-50; }
+  .btn-wine { @apply btn bg-wine text-white hover:bg-ink; }
+  .btn-line { @apply btn border border-wine text-wine hover:bg-wine hover:text-white; }
+  .input { @apply w-full border border-gold/40 bg-white px-3 py-2.5 text-sm focus:outline-none focus:border-wine; }
+  .spinner { @apply h-8 w-8 rounded-full border-2 border-blush border-t-wine; animation: spin .8s linear infinite; }
+  .pop { animation: pop .6s ease-out both; }
+}
+
+@keyframes pop { 0% { transform: scale(0); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
