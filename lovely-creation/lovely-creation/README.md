@@ -1,4 +1,4 @@
-# LOVELY CREATION: build plan and setuplovelycreation
+# LOVELY CREATION: build plan and setuplovelycreation.
 
 ## Planned structure
 src/pages: Home, Shop(clothing|jewellery), Product, Cart, Checkout, OrderSuccess, Contact, Wishlist
