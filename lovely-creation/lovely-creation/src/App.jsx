@@ -1,11 +1,12 @@
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'; import { useState } from 'react'; import { useStore } from './lib/store.jsx'
 import Home from './pages/Home'; import Shop from './pages/Shop'; import Product from './pages/Product'; import Cart from './pages/Cart'
-import AdminApp from './pages/admin/AdminApp'; import OrderSuccess from './pages/OrderSuccess'; import Contact from './pages/Contact'
+import Intro from './components/Intro'; import AdminApp from './pages/admin/AdminApp'; import OrderSuccess from './pages/OrderSuccess'; import Contact from './pages/Contact'
 const links = [['/', 'Home'], ['/clothing', "Women's Clothing"], ['/jewellery', 'Artificial Jewellery'], ['/new', 'New Arrivals'], ['/best', 'Best Sellers'], ['/contact', 'Contact Us']]
 function Storefront() {
   const { count, settings, wish } = useStore(); const [open, setOpen] = useState(false); 
   const wa = (settings.whatsapp_number || '').replace(/\D/g, '')
-  return <div className="min-h-screen">
+  const url = u => u && (/^https?:/.test(u) ? u : 'https://' + u); const ig = url(settings.instagram_url), rv = url(settings.google_review_url)
+  return <div className="min-h-screen"><Intro/>
     <header className="sticky top-0 z-30 border-b border-gold/30 bg-cream/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
         <button className="text-2xl md:hidden" onClick={() => setOpen(!open)} aria-label="Menu">☰</button>
@@ -29,6 +30,10 @@ function Storefront() {
     </Routes>
     <footer className="mt-20 bg-wine px-4 py-10 text-center text-sm text-white/90">
       <p className="font-serif text-xl tracking-widest">LOVELY CREATION</p><p className="mt-2">Saraswati Nagar, Gwalior, Madhya Pradesh</p>
+      {(ig || rv) && <div className="mt-6"><p className="font-serif text-lg">Love shopping with us?</p>
+        <div className="mt-3 flex flex-wrap justify-center gap-3">
+          {ig && <a href={ig} target="_blank" rel="noreferrer" className="border border-gold px-5 py-2.5 text-sm hover:bg-gold hover:text-white">Follow us on Instagram</a>}
+          {rv && <a href={rv} target="_blank" rel="noreferrer" className="bg-gold px-5 py-2.5 text-sm text-white hover:bg-white hover:text-wine">★ Leave a Google Review</a>}</div></div>}
       <p className="mt-4 text-white/60">© {new Date().getFullYear()} LOVELY CREATION</p>
     </footer>
     {wa && <a href={`https://wa.me/${wa}?text=${encodeURIComponent('Hello LOVELY CREATION, I need help with...')}`} target="_blank" rel="noreferrer"
