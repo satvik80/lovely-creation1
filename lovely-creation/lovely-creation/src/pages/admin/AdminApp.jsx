@@ -17,7 +17,7 @@ export default function AdminApp() {
     const { data } = await supabase.from('admin_users').select('user_id').maybeSingle()
     setState(data ? 'ok' : 'denied') }
   useEffect(() => { supabase.auth.getSession().then(({ data }) => check(data.session))
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => check(s)); return () => sub.subscription.unsubscribe() }, [])
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => { setTimeout(() => check(s), 0) }); return () => sub.subscription.unsubscribe() }, [])
   if (state === 'loading') return <div className="flex min-h-screen items-center justify-center"><div className="spinner"/></div>
   if (state === 'out') return <Login/>
   if (state === 'denied') return <div className="p-16 text-center"><p>This account is not an owner account.</p><button className="btn-wine mt-4" onClick={() => supabase.auth.signOut()}>Log out</button></div>
