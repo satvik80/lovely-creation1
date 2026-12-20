@@ -32,6 +32,6 @@ export default function AdminApp() {
       <button className="underline" onClick={() => supabase.auth.signOut()}>Log out</button></div></div>
     <nav className="mx-auto flex max-w-6xl overflow-x-auto px-2"><NavLink end to="/admin" className={tab}>Overview</NavLink><NavLink to="/admin/products" className={tab}>Products</NavLink>
       <NavLink to="/admin/orders" className={tab}>Orders</NavLink><NavLink to="/admin/settings" className={tab}>Shop Details</NavLink></nav></header>
-    <div className="mx-auto max-w-6xl px-4 py-6"><Routes><Route index element={<Overview/>}/><Route path="products" element={<Products/>}/>
-      <Route path="orders" element={<Orders/>}/><Route path="settings" element={<SettingsPage/>}/><Route path="*" element={<Navigate to="/admin" replace/>}/></Routes></div></div>
+    <div className="mx-auto max-w-6xl px-4 py-6"><Routes><Route path="/admin" element={<Overview/>}/><Route path="/admin/products" element={<Products/>}/>
+      <Route path="/admin/orders" element={<Orders/>}/><Route path="/admin/settings" element={<SettingsPage/>}/><Route path="*" element={<Navigate to="/admin" replace/>}/></Routes></div></div>
 }
