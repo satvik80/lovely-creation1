@@ -3,7 +3,7 @@ import Overview from './Overview'; import Products from './Products'; import Ord
 function Login() {
   const [email, setEmail] = useState(''); const [pw, setPw] = useState(''); const [err, setErr] = useState(''); const [busy, setBusy] = useState(false)
   const go = async e => { e.preventDefault(); setBusy(true); setErr('')
-    const { error } = await supabase.auth.signInWithPassword({ email, password: pw }); setBusy(false); if (error) setErr('Wrong email or password') }
+    const { error } = await supabase.auth.signInWithPassword({ email, password: pw }); setBusy(false); if (error) ('setErr(error.message)') }
   return <div className="flex min-h-screen items-center justify-center bg-blush px-4"><form onSubmit={go} className="w-full max-w-sm space-y-4 bg-white p-8 shadow">
     <h1 className="text-center text-2xl text-wine">Owner Login</h1><p className="text-center text-xs tracking-widest text-gold">LOVELY CREATION</p>
     <input className="input" type="email" required placeholder="Email" value={email} onChange={e => setEmail(e.target.value)}/>
