@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'; import { supabase } from '../../lib/supabase'
-const F = [['phone', 'Shop phone number'], ['whatsapp_number', 'WhatsApp number with country code (e.g. 91XXXXXXXXXX)'], ['upi_id', 'UPI ID for payments'], ['instagram_url', 'Instagram page link'],
+const F = [['phone', 'Shop phone number'], ['whatsapp_number', 'WhatsApp number with country code (e.g. 91XXXXXXXXXX)'], ['upi_id', 'UPI ID for payments'], ['instagram_url', 'Instagram page link (e.g. https://instagram.com/yourshop)'], ['google_review_url', 'Google review link (from Google Business Profile > Ask for reviews)'],
   ['opening_hours', 'Opening hours (e.g. Mon–Sat 10 AM – 9 PM)'], ['address', 'Shop address'], ['maps_embed_url', 'Google Maps embed link (Maps > Share > Embed a map > copy the src="…" link)']]
 export default function SettingsPage() {
   const [v, setV] = useState(null); const [msg, setMsg] = useState('')
